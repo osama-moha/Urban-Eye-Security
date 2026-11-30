@@ -19,6 +19,10 @@ const footer = readFileSync(join(root, "includes", "footer.html"), "utf8");
 const NAVBAR_SLOT = '<div id="site-navbar"></div>';
 const FOOTER_SLOT = '<div id="site-footer"></div>';
 
+const whatsappHref = 'href="https://wa.me/254768055555"';
+const surveyMessage = "Hi, I'd like to book a free site survey. My property is in ___.";
+const surveyHref = `href="https://wa.me/254768055555?text=${encodeURIComponent(surveyMessage)}"`;
+
 let pages = 0;
 const missing = [];
 
@@ -44,8 +48,10 @@ function copyDir(dir) {
     if (statSync(src).isDirectory()) {
       mkdirSync(dest, { recursive: true });
       copyDir(src);
-    } else if (name.endsWith(".html") && !rel.startsWith(`includes${sep}`)) {
-      writeFileSync(dest, inlineIncludes(readFileSync(src, "utf8"), rel));
+    } else if (name.endsWith(".html")) {
+      const source = readFileSync(src, "utf8");
+      const html = rel.startsWith(`includes${sep}`) ? source : inlineIncludes(source, rel);
+      writeFileSync(dest, html.replaceAll(whatsappHref, surveyHref));
     } else {
       cpSync(src, dest);
     }
