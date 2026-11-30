@@ -20,7 +20,7 @@ const NAVBAR_SLOT = '<div id="site-navbar"></div>';
 const FOOTER_SLOT = '<div id="site-footer"></div>';
 
 const whatsappHref = 'href="https://wa.me/254768055555"';
-const surveyMessage = "Hi Abdulmalik, I'd like to book a free site survey. My property is in ___.";
+const surveyMessage = "Hi, I'd like to book a free site survey. My property is in ___.";
 const surveyHref = `href="https://wa.me/254768055555?text=${encodeURIComponent(surveyMessage)}"`;
 
 let pages = 0;
